@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% block title %}Disease Information{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="text-center text-success fw-bold">🌿 Disease Information</h1>
+
+    <!-- Disease Selection Form -->
+    <div class="card shadow-lg p-4 mt-4">
+        <h4 class="fw-bold text-center">🔍 Select a Disease</h4>
+        <form method="POST">
+            <div class="mb-3">
+                <label for="disease" class="form-label fw-bold">Disease</label>
+                <select name="disease" class="form-select shadow-sm">
+                    <option value=" "></option>
+                    {% for disease in diseases %}
+                    
+                    <option value="{{ disease.id }}">{{ disease.disease_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="btn btn-success w-100">View Details</button>
+        </form>
+    </div>
+
+    <!-- Disease Details -->
+    {% if selected_disease %}
+    <div class="card shadow-lg p-4 mt-5">
+        <h3 class="text-center text-primary fw-bold">{{ selected_disease.disease_name }}</h3>
+        <p><strong>📖 Description:</strong> {{ selected_disease.description }}</p>
+        <p><strong>🌿 Natural Therapy:</strong></p>
+<div class="row">
+    {% if selected_disease.therapy_images %}
+        {% for image in selected_disease.therapy_images.split(',') %}
+            <div class="col-md-3 text-center">
+                <img src="{{ url_for('static', filename='therapies/' + image.strip()) }}" 
+                    class="img-fluid rounded shadow-lg mt-3" 
+                    alt="Natural Therapy">
+                <p class="mt-2"><strong>{{ image.strip().split('.')[0]|replace('_', ' ')|title }}</strong></p>
+            </div>
+        {% endfor %}
+    {% endif %}
+</div>
+
+
+
+
+
+        <!-- Yoga Recommendations -->
+        <h4 class="text-center text-warning mt-4">🧘 Yoga Recommendations</h4>
+        <div class="row text-center">
+            <!-- Beginner Yoga -->
+            <div class="col-md-4">
+                <div class="card shadow-sm p-3">
+                    <h5 class="fw-bold">Beginner</h5>
+                    <p>{{ selected_disease.yoga_beginner }}</p>
+                    <img src="{{ url_for('static', filename='yoga/' + selected_disease.image_name_beginner) }}" 
+                         class="img-fluid rounded shadow-lg" 
+                         alt="Beginner Yoga">
+                </div>
+            </div>
+
+            <!-- Moderate Yoga -->
+            <div class="col-md-4">
+                <div class="card shadow-sm p-3">
+                    <h5 class="fw-bold">Moderate</h5>
+                    <p>{{ selected_disease.yoga_moderate }}</p>
+                    <img src="{{ url_for('static', filename='yoga/' + selected_disease.image_name_moderate) }}" 
+                         class="img-fluid rounded shadow-lg" 
+                         alt="Moderate Yoga">
+                </div>
+            </div>
+
+            <!-- Advanced Yoga -->
+            <div class="col-md-4">
+                <div class="card shadow-sm p-3">
+                    <h5 class="fw-bold">Advanced</h5>
+                    <p>{{ selected_disease.yoga_advanced }}</p>
+                    <img src="{{ url_for('static', filename='yoga/' + selected_disease.image_name_advanced) }}" 
+                         class="img-fluid rounded shadow-lg" 
+                         alt="Advanced Yoga">
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Custom Styling -->
+<style>
+    .card {
+        background: #f9f9f9;
+        border-radius: 10px;
+    }
+
+    .card img {
+        transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    }
+
+    .card img:hover {
+        transform: scale(1.05);
+        box-shadow: 0px 8px 16px rgba(0, 128, 0, 0.3);
+    }
+</style>
+
+{% endblock %}
