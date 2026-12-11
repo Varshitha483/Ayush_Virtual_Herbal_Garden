@@ -27,7 +27,7 @@ class Feedback(db.Model):
 
 class Prediction(db.Model):
     id = db.Column(db.Integer, primary_key=True)
-    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=True)
     prediction_type = db.Column(db.String(50), nullable=False)  
     input_data = db.Column(db.Text, nullable=False)
     result = db.Column(db.Text, nullable=False)

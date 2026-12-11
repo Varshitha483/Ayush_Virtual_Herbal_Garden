@@ -59,7 +59,7 @@ def preprocess_image(image_path, target_size=(224, 224)):
     return np.expand_dims(x, axis=0)
 
 # Herbal Disease Prediction Route
-@predictions_bp.route('/predict/herbal', methods=['GET', 'POST'])
+@predictions_bp.route('/predict_herbal', methods=['GET', 'POST'])
 def predict_herbal():
     if request.method == 'GET':
         return render_template('predict_herbal.html')
@@ -79,17 +79,25 @@ def predict_herbal():
         predicted_label = classes_herbal[np.argmax(prediction)]
         prediction_probs = prediction
 
-        new_prediction = Prediction(
-            user_id=session.get('user_id'),
-            prediction_type='herbal',
-            input_data=uploaded_file.filename,
-            result=predicted_label,
-            created_at=datetime.utcnow()
-        )
-        db.session.add(new_prediction)
-        db.session.commit()
+        if session.get('user_id'):
+            new_prediction = Prediction(
+                user_id=session.get('user_id'),
+                prediction_type='herbal',
+                input_data=uploaded_file.filename,
+                result=predicted_label,
+                created_at=datetime.utcnow()
+            )
 
-        return render_template('herbal_result.html', image_filename=uploaded_file.filename,predicted_label=predicted_label,prediction_prob=prediction_probs.tolist())
+            db.session.add(new_prediction)
+            db.session.commit()
+
+        return render_template(
+            'herbal_result.html',
+            image_filename=uploaded_file.filename,
+            predicted_label=predicted_label,
+            prediction_prob=prediction_probs.tolist()
+        )
+
     finally:
         os.remove(temp_path)
 

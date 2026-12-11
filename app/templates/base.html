@@ -114,7 +114,11 @@
                             <li class="nav-item"><a class="nav-link" href="/dashboard">Home</a></li>
                             <li class="nav-item"><a class="nav-link" href="/herbal_plants">Herbal Info</a></li>
                             <li class="nav-item"><a class="nav-link" href="/diseases">Diseases Info</a></li>
-                            <li class="nav-item"><a class="nav-link" href="/api/predict/herbal">Herbal Prediction</a></li>
+                            <li class="nav-item">
+    <a class="nav-link" href="{{ url_for('predictions.predict_herbal') }}">
+        Herbal Prediction
+    </a>
+</li>
                             <li class="nav-item"><a class="nav-link" href="/feedback">Feedback</a></li>
                             <li class="nav-item">
                                 <a class="nav-link" href="{{ url_for('main.herbal_teas') }}">Herbal Teas</a>

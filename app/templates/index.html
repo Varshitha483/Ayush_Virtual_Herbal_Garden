@@ -200,7 +200,8 @@
     <div class="container">
         <h2 class="fw-bold">Get Started Today</h2>
         <p class="lead">Experience the power of AI-driven herbal analysis.</p>
-        <a href="/signin" class="btn btn-warning btn-lg fw-bold">Start Predicting</a>
+        <a href="{{ url_for('predictions.predict_herbal') }}"
+        class="btn btn-warning btn-lg fw-bold">Start Predicting</a>
     </div>
 </section>
 

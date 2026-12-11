@@ -14,8 +14,12 @@
             <p class="text-success"><strong>Predicted Label:</strong> {{ predicted_label }}</p>
             <p class="text-success"><strong>Predicted Probabilities:</strong> {{ prediction_prob }}</p>
         </div>
-        <div class="card-footer text-center">
-            <a href="/api/predict/herbal" class="btn btn-primary" style="background-color:green;">Try Another Prediction</a>
+        <div
+            class="card-footer text-center"
+            >
+            <a href="{{ url_for('predictions.predict_herbal') }}" class="btn btn-success text-white">
+    Try Another Prediction
+</a>
         </div>
     </div>
 </div>
