@@ -14,7 +14,7 @@
                 <select name="disease" class="form-select shadow-sm">
                     <option value=" "></option>
                     {% for disease in diseases %}
-                    
+
                     <option value="{{ disease.id }}">{{ disease.disease_name }}</option>
                     {% endfor %}
                 </select>
@@ -29,23 +29,20 @@
         <h3 class="text-center text-primary fw-bold">{{ selected_disease.disease_name }}</h3>
         <p><strong>📖 Description:</strong> {{ selected_disease.description }}</p>
         <p><strong>🌿 Natural Therapy:</strong></p>
-<div class="row">
-    {% if selected_disease.therapy_images %}
-        {% for image in selected_disease.therapy_images.split(',') %}
+        <div class="row">
+            {% if selected_disease.therapy_images %}
+            {% for image in selected_disease.therapy_images.split(',') %}
             <div class="col-md-3 text-center">
-                <img src="{{ url_for('static', filename='therapies/' + image.strip()) }}" 
-                    class="img-fluid rounded shadow-lg mt-3" 
-                    alt="Natural Therapy">
+                <img src="{{ url_for('static', filename='therapies/' + image.strip()) }}"
+                    class="img-fluid rounded shadow-lg mt-3" alt="Natural Therapy">
                 <p class="mt-2"><strong>{{ image.strip().split('.')[0]|replace('_', ' ')|title }}</strong></p>
             </div>
-        {% endfor %}
-    {% endif %}
-</div>
+            {% endfor %}
+            {% endif %}
+        </div>
 
 
-
-
-
+        {% if selected_disease.yoga_beginner %}
         <!-- Yoga Recommendations -->
         <h4 class="text-center text-warning mt-4">🧘 Yoga Recommendations</h4>
         <div class="row text-center">
@@ -54,9 +51,8 @@
                 <div class="card shadow-sm p-3">
                     <h5 class="fw-bold">Beginner</h5>
                     <p>{{ selected_disease.yoga_beginner }}</p>
-                    <img src="{{ url_for('static', filename='yoga/' + selected_disease.image_name_beginner) }}" 
-                         class="img-fluid rounded shadow-lg" 
-                         alt="Beginner Yoga">
+                    <img src="{{ url_for('static', filename='yoga/' + selected_disease.image_name_beginner) }}"
+                        class="img-fluid rounded shadow-lg" alt="Beginner Yoga">
                 </div>
             </div>
 
@@ -65,9 +61,8 @@
                 <div class="card shadow-sm p-3">
                     <h5 class="fw-bold">Moderate</h5>
                     <p>{{ selected_disease.yoga_moderate }}</p>
-                    <img src="{{ url_for('static', filename='yoga/' + selected_disease.image_name_moderate) }}" 
-                         class="img-fluid rounded shadow-lg" 
-                         alt="Moderate Yoga">
+                    <img src="{{ url_for('static', filename='yoga/' + selected_disease.image_name_moderate) }}"
+                        class="img-fluid rounded shadow-lg" alt="Moderate Yoga">
                 </div>
             </div>
 
@@ -76,12 +71,12 @@
                 <div class="card shadow-sm p-3">
                     <h5 class="fw-bold">Advanced</h5>
                     <p>{{ selected_disease.yoga_advanced }}</p>
-                    <img src="{{ url_for('static', filename='yoga/' + selected_disease.image_name_advanced) }}" 
-                         class="img-fluid rounded shadow-lg" 
-                         alt="Advanced Yoga">
+                    <img src="{{ url_for('static', filename='yoga/' + selected_disease.image_name_advanced) }}"
+                        class="img-fluid rounded shadow-lg" alt="Advanced Yoga">
                 </div>
             </div>
         </div>
+        {% endif %}
     </div>
     {% endif %}
 </div>

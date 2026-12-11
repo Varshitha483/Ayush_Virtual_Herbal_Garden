@@ -154,7 +154,7 @@ def verify_signin_otp():
         session['user_id'] = user.id
         session.pop('signin_email', None)
         flash('Sign in successful.', 'success')
-        return redirect(url_for('main.dashboard'))
+        return redirect(url_for('main.index'))
 
     return render_template('verify_signin_otp.html')
 
